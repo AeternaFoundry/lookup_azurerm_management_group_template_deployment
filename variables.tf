@@ -4,11 +4,17 @@ Map of management_group_template_deployment_lookup, attributes below
 Required:
     - management_group_id
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     management_group_id = string
     name                = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
